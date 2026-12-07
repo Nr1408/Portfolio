@@ -645,7 +645,7 @@ function HtmlSections() {
             className="portrait-frame"
             aria-label="Portrait of Nishit Rajput"
           >
-            <img src="/nishit-profile.jpg" alt="Nishit Rajput" />
+            <img src="/profile.png" alt="Nishit Rajput" />
           </div>
 
           <div className="hero-copy">

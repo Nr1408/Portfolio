@@ -274,7 +274,7 @@ export default function Portfolio() {
                     />
                     <div className="w-full aspect-[4/4.5] overflow-hidden rounded-sm bg-stone-100 border border-stone-300">
                       <img
-                        src="/nishit-profile.jpg"
+                        src="/profile.png"
                         alt="Nishit Rajput"
                         className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                       />
