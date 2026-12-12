@@ -29,7 +29,7 @@ type SceneSettings = {
 };
 
 const RESUME =
-  "https://drive.google.com/file/d/1L5B7JbPYkD-P8icA9x_pAfXQlkX2FmwK/view?usp=sharing";
+  "https://drive.google.com/file/d/1RIogFLmvfuHUP0icPtqeuBA8lt7mjl32/view?usp=sharing";
 const GH_URL = "https://github.com/Nr1408";
 const LI_URL = "https://www.linkedin.com/in/nishit-rajput-0a12a5320/";
 
