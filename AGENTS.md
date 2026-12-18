@@ -31,7 +31,6 @@ All portfolio content lives in **`src/components/Portfolio.tsx`** and its compan
   - `LooseleafButton.tsx`: Marker, highlighter, secondary, and outline buttons with tactile click sink
   - `LooseleafCard.tsx`: Hand-drawn cards with sketch borders and pencil rule dividers
   - `NotebookNav.tsx`: Sticky notebook binder tab navigation bar with paper theme switcher
-  - `DoodleScratchpad.tsx`: Interactive sticky note where visitors can doodle in real-time
   - `Doodles.tsx`: Hand-drawn SVG arrows, stars, underlines, circles, brackets, lightbulbs, coffee ring
 
 ### Content Update Guide

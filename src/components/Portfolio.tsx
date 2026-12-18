@@ -55,7 +55,6 @@ import {
 } from "./looseleaf/LooseleafCard";
 import { LooseleafBadge } from "./looseleaf/LooseleafBadge";
 import { NotebookNav, type PaperTheme } from "./looseleaf/NotebookNav";
-import { DoodleScratchpad } from "./looseleaf/DoodleScratchpad";
 
 const RESUME =
   "https://drive.google.com/file/d/1RIogFLmvfuHUP0icPtqeuBA8lt7mjl32/view?usp=sharing";
@@ -196,6 +195,18 @@ const PROJECTS = [
     liveUrl: null,
     tape: "washi-grid" as const,
     tilt: -0.5,
+  },
+  {
+    award: null,
+    awardTone: "navy" as const,
+    title: "Jarvis",
+    description:
+      "A hands-free desktop assistant that activates with a double clap, understands voice commands, and automates everyday tasks. It also features local AI conversations, optional gesture control, and a native dashboard.",
+    tags: ["Python", "Voice Automation", "Local AI", "Gesture Control"],
+    github: null,
+    liveUrl: null,
+    tape: "washi-yellow" as const,
+    tilt: 0.6,
   },
 ];
 
@@ -455,42 +466,33 @@ export default function Portfolio() {
             <StarDrawn size={24} color="#eab308" className="ml-1" />
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div className="lg:col-span-8">
-              <Card stock="paper" className="p-6 sm:p-8">
-                <Tape kind="washi-dots" position="corner-tl" angle={-35} />
-                <Pushpin position="top-right" color="blue" size={30} />
+          <Card stock="paper" className="p-6 sm:p-8">
+            <Tape kind="washi-dots" position="corner-tl" angle={-35} />
+            <Pushpin position="top-right" color="blue" size={30} />
 
-                <div className="space-y-4 font-sans text-base sm:text-lg text-stone-700 dark:text-stone-300 leading-relaxed">
-                  <p>
-                    I am a fourth-year Computer Science student who enjoys turning rough ideas into polished, usable software products. My work spans <Highlighter color="yellow">full-stack web apps</Highlighter>, cross-platform mobile apps, and machine learning prototypes.
-                  </p>
-                  <p>
-                    I deeply care about fast, predictable interfaces, clean backend architecture, and building systems that remain reliable long after the initial demo.
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-5 border-t-2 border-dashed border-stone-300 dark:border-stone-700 flex flex-wrap items-center justify-between gap-4 font-hand">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs uppercase tracking-wider font-bold text-amber-700 dark:text-amber-400 bg-amber-100 dark:bg-amber-950/60 px-2.5 py-1 rounded border border-amber-400">
-                      Current Focus
-                    </span>
-                    <strong className="text-sm sm:text-base text-stone-900 dark:text-stone-100">
-                      Real-world apps, strong UX, clean backend systems
-                    </strong>
-                  </div>
-                  <div className="font-script text-base text-stone-500">
-                    ~ Nishit R.
-                  </div>
-                </div>
-              </Card>
+            <div className="space-y-4 font-sans text-base sm:text-lg text-stone-700 dark:text-stone-300 leading-relaxed">
+              <p>
+                I am a fourth-year Computer Science student who enjoys turning rough ideas into polished, usable software products. My work spans <Highlighter color="yellow">full-stack web apps</Highlighter>, cross-platform mobile apps, and machine learning prototypes.
+              </p>
+              <p>
+                I deeply care about fast, predictable interfaces, clean backend architecture, and building systems that remain reliable long after the initial demo.
+              </p>
             </div>
 
-            {/* Interactive Scratchpad Sticky Note */}
-            <div className="lg:col-span-4">
-              <DoodleScratchpad />
+            <div className="mt-6 pt-5 border-t-2 border-dashed border-stone-300 dark:border-stone-700 flex flex-wrap items-center justify-between gap-4 font-hand">
+              <div className="flex items-center gap-2">
+                <span className="text-xs uppercase tracking-wider font-bold text-amber-700 dark:text-amber-400 bg-amber-100 dark:bg-amber-950/60 px-2.5 py-1 rounded border border-amber-400">
+                  Current Focus
+                </span>
+                <strong className="text-sm sm:text-base text-stone-900 dark:text-stone-100">
+                  Real-world apps, strong UX, clean backend systems
+                </strong>
+              </div>
+              <div className="font-script text-base text-stone-500">
+                ~ Nishit R.
+              </div>
             </div>
-          </div>
+          </Card>
         </section>
 
         {/* ============================================================== */}
@@ -695,9 +697,9 @@ export default function Portfolio() {
                   </div>
 
                   {/* Links / Action Buttons */}
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    {proj.liveUrl ? (
-                      <>
+                  {(proj.liveUrl || proj.github) && (
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      {proj.liveUrl && (
                         <LooseleafButton
                           variant="highlighter"
                           highlighterColor="green"
@@ -710,34 +712,27 @@ export default function Portfolio() {
                           <ExternalLink size={15} />
                           Explore {proj.title} ↗
                         </LooseleafButton>
-
+                      )}
+                      {proj.github && (
                         <LooseleafButton
-                          variant="secondary"
+                          variant={proj.liveUrl ? "secondary" : "marker"}
                           size="sm"
                           href={proj.github}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="justify-center px-3.5"
+                          className={
+                            proj.liveUrl
+                              ? "justify-center px-3.5"
+                              : "w-full justify-center"
+                          }
                           title="View source code on GitHub"
                         >
                           <Github size={15} />
-                          <span>Code</span>
+                          {proj.liveUrl ? <span>Code</span> : "View Code on GitHub"}
                         </LooseleafButton>
-                      </>
-                    ) : (
-                      <LooseleafButton
-                        variant="marker"
-                        size="sm"
-                        href={proj.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-full justify-center"
-                      >
-                        <Github size={15} />
-                        View Code on GitHub
-                      </LooseleafButton>
-                    )}
-                  </div>
+                      )}
+                    </div>
+                  )}
                 </div>
               </Card>
             ))}
