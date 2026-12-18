@@ -203,7 +203,7 @@ const PROJECTS = [
     description:
       "A hands-free desktop assistant that activates with a double clap, understands voice commands, and automates everyday tasks. It also features local AI conversations, optional gesture control, and a native dashboard.",
     tags: ["Python", "Voice Automation", "Local AI", "Gesture Control"],
-    github: null,
+    github: "https://github.com/Nr1408/Jarvis---Personal-Assistant",
     liveUrl: null,
     tape: "washi-yellow" as const,
     tilt: 0.6,
