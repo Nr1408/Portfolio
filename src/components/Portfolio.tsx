@@ -199,7 +199,7 @@ const PROJECTS = [
   {
     award: null,
     awardTone: "navy" as const,
-    title: "Jarvis",
+    title: "Jarvis - Personal Desktop Assistant",
     description:
       "A hands-free desktop assistant that activates with a double clap, understands voice commands, and automates everyday tasks. It also features local AI conversations, optional gesture control, and a native dashboard.",
     tags: ["Python", "Voice Automation", "Local AI", "Gesture Control"],
